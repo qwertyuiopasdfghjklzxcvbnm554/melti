@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b1913">
+<title>Melti — Little squares of happiness</title>
+<style>
+:root{--ink:#2b1913;--brown:#5b382b;--cocoa:#8b6049;--cream:#f8f2e9;--paper:#fffdf9;--tan:#e9d9c7;--gold:#c49a62;--muted:#78675d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{background:var(--ink);color:#f8f2e9;text-align:center;padding:9px 14px;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:var(--paper);border-bottom:1px solid #eadfd3;position:sticky;top:0;z-index:5}
+.logo{font-size:34px;font-weight:bold;letter-spacing:2px}
+.logo span{color:var(--cocoa)}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{color:var(--ink);text-decoration:none;font:12px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.cartbtn{background:var(--ink);color:white;border:0;padding:12px 17px;border-radius:2px;font:12px Arial,sans-serif;letter-spacing:1px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:550px;background:#eee2d4}
+.hero-copy{padding:85px 8% 70px 14%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--cocoa)}
+h1{font-size:clamp(48px,6vw,78px);line-height:.98;font-weight:normal;margin:20px 0}
+.hero p{font-size:18px;line-height:1.7;color:#665349;max-width:440px}
+.primary{display:inline-block;align-self:flex-start;margin-top:22px;background:var(--ink);color:white;text-decoration:none;border:0;padding:16px 25px;font:12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.hero-art{min-height:430px;position:relative;overflow:hidden;background:linear-gradient(135deg,#9b7157,#4b2d23);display:flex;align-items:center;justify-content:center}
+.hero-art:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff55;border-radius:50%}
+.hero-art:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff55;border-radius:50%}
+.hero-sweet{position:relative;z-index:1;width:min(65%,370px);aspect-ratio:1.05;background:linear-gradient(145deg,#4b251b,#24120e);border:10px solid #d5b58e;box-shadow:0 25px 55px #21110c88;transform:rotate(-8deg);display:grid;place-items:center;color:#f5e6d4;text-align:center}
+.hero-sweet:before{content:"";position:absolute;inset:12px;border:1px solid #d5b58e}
+.hero-sweet strong{font-size:55px;letter-spacing:5px}
+.hero-sweet small{font:10px Arial,sans-serif;letter-spacing:4px}
+.section{padding:78px 7%}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:43px;font-weight:normal;margin:12px 0}
+.section-head p{color:var(--muted);font-size:15px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product{background:var(--paper);border:1px solid #eadfd3}
+.product-art{height:225px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#e8d5c0,#c39b7b)}
+.product-art .dessert{width:150px;height:115px;background:linear-gradient(145deg,#70412e,#321b14);border:8px solid #a87552;box-shadow:0 17px 20px #3d211b55;transform:rotate(-7deg);position:relative}
+.product-art .dessert:after{content:"";position:absolute;inset:8px;border:1px solid #d8ad81}
+.product:nth-child(2) .product-art{background:linear-gradient(145deg,#f0dfc6,#c8a77f)}
+.product:nth-child(2) .dessert{background:linear-gradient(145deg,#d4a36e,#815238);border-color:#f1d7aa}
+.product:nth-child(3) .product-art{background:linear-gradient(145deg,#dfc6b5,#99705d)}
+.product:nth-child(3) .dessert{background:linear-gradient(145deg,#4b251b,#21100d);border-color:#e5c5a2}
+.product:nth-child(4) .product-art{background:linear-gradient(145deg,#f0dfcf,#bd967c)}
+.product:nth-child(4) .dessert{background:linear-gradient(145deg,#f0d5a6,#a86c43);border-color:#f6e5c8}
+.product:nth-child(5) .product-art{background:linear-gradient(145deg,#d7c0a8,#98745c)}
+.product:nth-child(5) .dessert{background:linear-gradient(145deg,#81523a,#42251a);border-color:#e1c3a1}
+.product:nth-child(6) .product-art{background:linear-gradient(145deg,#e9d9ca,#b58d74)}
+.product:nth-child(6) .dessert{background:linear-gradient(145deg,#b98764,#593524);border-color:#f1d5b6}
+.product-info{padding:20px}
+.product-info h3{font-size:22px;font-weight:normal;margin:0 0 8px}
+.product-info p{font:13px/1.6 Arial,sans-serif;color:var(--muted);min-height:40px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.price{font-size:19px}
+.add{background:transparent;border:1px solid var(--brown);color:var(--brown);padding:10px 13px;font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.add:hover{background:var(--ink);color:white}
+.story{background:#e9ded1;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.story-mark{background:var(--brown);color:#f8eee2;min-height:300px;display:grid;place-items:center;text-align:center;padding:30px}
+.story-mark strong{font-size:64px;letter-spacing:4px}
+.story-copy h2{font-size:42px;font-weight:normal}
+.story-copy p{font-size:16px;line-height:1.8;color:#665349}
+.footer{background:var(--ink);color:#f8f2e9;padding:45px 7%;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer p{font:12px Arial,sans-serif;color:#d1bfae}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:9}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:10;padding:25px;transform:translateX(105%);transition:.25s;overflow:auto}
+.drawer.open{transform:translateX(0)}
+.drawer-backdrop.open{display:block}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--tan);padding-bottom:15px}
+.drawer-head h2{font-weight:normal;font-size:28px}
+.close{border:0;background:none;font-size:27px}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:17px 0;border-bottom:1px solid var(--tan);font:14px Arial,sans-serif}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{background:#eee2d4;border:0;width:25px;height:25px}
+.cart-total{display:flex;justify-content:space-between;font-size:21px;padding:20px 0}
+.checkout{border-top:1px solid var(--tan);padding-top:15px}
+.checkout label{display:block;font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;margin:13px 0 6px}
+.checkout input,.checkout textarea{width:100%;padding:12px;border:1px solid #d8c8b8;background:white;color:var(--ink);font:14px Arial,sans-serif}
+.checkout textarea{min-height:70px;resize:vertical}
+.checkout .primary{width:100%;text-align:center;margin-top:16px}
+.note{font:11px/1.5 Arial,sans-serif;color:var(--muted)}
+.empty{color:var(--muted);font-size:15px;padding:25px 0}
+@media(max-width:760px){
+.nav{padding:0 5%;height:68px}
+.navlinks{gap:12px}
+.navlinks a{display:none}
+.logo{font-size:29px}
+.hero{grid-template-columns:1fr}
+.hero-copy{padding:65px 8%}
+.hero-art{min-height:330px}
+.products{grid-template-columns:1fr 1fr;gap:13px}
+.product-art{height:160px}
+.product-art .dessert{width:115px;height:85px}
+.product-info{padding:13px}
+.product-info h3{font-size:18px}
+.product-info p{font-size:12px}
+.product-bottom{align-items:flex-start;gap:8px;flex-direction:column}
+.story{grid-template-columns:1fr;gap:25px}
+.section{padding:58px 5%}
+.footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){.products{grid-template-columns:1fr}.product-art{height:200px}}
+</style>
+</head>
+<body>
+<div class="topbar">Freshly baked happiness · Made with love in Karachi</div>
+<nav class="nav">
+  <div class="logo">melti<span>.</span></div>
+  <div class="navlinks"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#contact">Contact</a></div>
+  <button class="cartbtn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
+</nav>
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Small batch · Big happiness</div>
+    <h1>A little<br>piece of<br>heaven.</h1>
+    <p>Rich, gooey brownies and sweet treats, baked to make your everyday feel a little more special.</p>
+    <a class="primary" href="#shop">Shop the treats</a>
+  </div>
+  <div class="hero-art"><div class="hero-sweet"><div><small>HANDCRAFTED WITH LOVE</small><br><strong>melti</strong><br><small>ONE BITE, PURE BLISS</small></div></div></div>
+</header>
+<section class="section" id="shop">
+  <div class="section-head"><div class="eyebrow">The good stuff</div><h2>Made to make you melt.</h2><p>Find your new favourite treat.</p></div>
+  <div class="products" id="productGrid"></div>
+</section>
+<section class="section story" id="story">
+  <div class="story-mark"><div><small class="eyebrow" style="color:#e6c9a9">A SWEET LITTLE PROMISE</small><br><strong>melti.</strong><p style="font:12px Arial,sans-serif;letter-spacing:2px">BAKED WITH HEART</p></div></div>
+  <div class="story-copy"><div class="eyebrow">Our story</div><h2>Good days start with something sweet.</h2><p>Melti is all about the joy of a really good dessert: rich brownies, lovely textures and little moments worth sharing. We believe every bite should feel special.</p><p>We're starting small, baking with care, and bringing a little more sweetness to Karachi.</p></div>
+</section>
+<footer class="footer" id="contact"><div><div class="logo">melti<span style="color:#d0a675">.</span></div><p>Little squares of happiness.</p></div><div><div class="eyebrow" style="color:#d0a675">Questions or custom orders?</div><p>Contact us to place an order or ask about availability.</p><p>© <span id="year"></span> Melti. Made with love.</p></div></footer>
+
+<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h2>Your bag</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-total"><span>Total</span><strong id="cartTotal">Rs. 0</strong></div>
+  <div class="checkout">
+    <div class="eyebrow">Checkout</div>
+    <p class="note">Fill in your details. Your order will be prepared as a Gmail message so we can confirm availability, delivery and payment with you.</p>
+    <label for="customerName">Your name</label><input id="customerName" placeholder="Name" autocomplete="name">
+    <label for="customerPhone">Phone number</label><input id="customerPhone" placeholder="03xx xxxxxxx" inputmode="tel" autocomplete="tel">
+    <label for="customerAddress">Delivery address</label><textarea id="customerAddress" placeholder="Your address in Karachi"></textarea>
+    <label for="customerNote">Order notes (optional)</label><textarea id="customerNote" placeholder="Any flavour or delivery requests?"></textarea>
+    <button class="primary" onclick="sendOrder()">Send order with Gmail</button>
+    <p class="note">Orders are not confirmed until Melti replies. Prices and product availability are sample details; please confirm before paying.</p>
+  </div>
+</aside>
+<script>
+const MELTI_ORDER_EMAIL = "ibrahimfaheem515@gmail.com";
+const products = [
+ {id:1,name:"Classic Fudgy Brownie",desc:"Deep chocolate flavour with a soft, gooey centre.",price:350},
+ {id:2,name:"Chocolate Chip Cookies",desc:"Golden, chewy cookies with delicious chocolate chips.",price:350},
+ {id:3,name:"Double Chocolate Brownie",desc:"For serious chocolate lovers.",price:400},
+ {id:4,name:"Coffee with Brownie",desc:"A delicious coffee served with a fudgy brownie.",price:550},
+ {id:5,name:"Brownie Box (6 pieces)",desc:"Six fudgy brownies, perfect for sharing.",price:1800},
+ {id:6,name:"Dessert of the Day",desc:"A rotating sweet surprise from our kitchen.",price:450},
+ {id:7,name:"Brownie Box (12 pieces)",desc:"Twelve fudgy brownies for the whole crew.",price:3400}
+];
+let cart = {};
+const money = n => "Rs. " + n.toLocaleString("en-PK");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function renderProducts(){
+ document.getElementById("productGrid").innerHTML = products.map(p=>`
+ <article class="product"><div class="product-art"><div class="dessert"></div></div>
+ <div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">Add to bag +</button></div></div></article>`).join("");
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();openCart()}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart);
+ let count=entries.reduce((s,[,q])=>s+q,0);
+ let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{
+  let p=products.find(x=>x.id==id);
+  return `<div class="cart-line"><div><strong>${p.name}</strong><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div><strong>${money(p.price*q)}</strong></div>`;
+ }).join(""):'<p class="empty">Your bag is waiting for something sweet.</p>';
+}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("backdrop").classList.add("open")}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("backdrop").classList.remove("open")}
+
+function sendOrder(){
+ const entries=Object.entries(cart);
+ if(!entries.length){alert("Your bag is empty. Add a treat first!");return}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+ if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return}
+ const lines=entries.map(([id,q])=>{
+  let p=products.find(x=>x.id==id);
+  return `${q} × ${p.name} — ${money(p.price*q)}`;
+ });
+ const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ const message=`Hello Melti! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nNotes: ${note||"None"}\n\nPlease confirm availability, delivery charges and payment details.`;
+ const subject="New Melti order";
+ const gmailUrl=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MELTI_ORDER_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+ const emailWindow=window.open(gmailUrl,"_blank");
+ if(!emailWindow){alert("Please allow pop-ups for this page, then try placing your order again.");}
+}
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
